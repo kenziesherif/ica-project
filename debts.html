@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debts & payments</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<div class="topbar">
+<a href="home.html">&larr;</a>
+<h1>Debts & payments</h1>
+</div>
+<div class="summary">
+<div class="card green"><small>Owed to me</small><div class="amount" id="owedToMe">0</div></div>
+<div class="card blue"><small>I Owe suppliers</small><div class="amount" id="iOwe">0</div></div>
+</div>
+
+<div class="tabs">
+<button class="tab active" id="tabCustomers">Customers</button>
+<button class="tab" id="tabSuppliers">Suppliers</button>
+</div>
+<input type="text" id="search" placeholder="search customer or supplier">
+<h3>Customers</h3>
+<div id="customerList"></div>
+<a class="btn" href="Repayments.html">Record repayment</a>
+<h3 style="margin-top:20px">Suppliers</h3>
+<div id="supplierList"></div>
+<a class="btn" href="Payments.html">Record payment</a>
+</div>
+<nav class="bottom-nav">
+<a href="home.html">Home</a>
+<a href="voice.html">Voice</a>
+<a href="inventory.html">Inventory</a>
+<a href="sales.html">Sales</a>
+<a href="debts.html" class="active">Debts</a>
+<a href="insights.html">Insights</a>
+</nav>
+<script src="debts.js"></script>
+</body>
+</html>
