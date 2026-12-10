@@ -146,3 +146,30 @@ button.btn {
 }
 
 .btn:disabled {opacity: .4;cursor:  not-allowed; filter: none ;}
+
+.restock-card p.total{
+    font-size: 32px;
+    font-weight: bold;
+}
+ 
+.entry-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.entry-form input {
+    flex: 1;
+    min-width: 0;
+    padding:8px;
+    border: 1px solid #eaeaea;
+    border-radius: 8px;
+}
+
+.list-item{
+    display:flex;
+    justtify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid eaeaea;
+    font-size: 14px;
+}
