@@ -173,3 +173,186 @@ button.btn {
     border-bottom: 1px solid eaeaea;
     font-size: 14px;
 }
+
+/*Business insights*/
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.page-wrapper{
+  max-width: 440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: #ffffff;
+  padding-bottom: 84px;
+}
+
+h1{
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+h2{
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827
+  margin-bottom: 12px;
+}
+
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #D3D3D3;
+  color: #111827
+  text-align: left;
+}
+
+.container {
+  padding: 18px 18px 24px;
+}
+
+.top-bar{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #D3D3D3;
+}
+
+.top-bar h1{
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #111827;
+}
+
+header {
+  font-size: 20px;
+  font-weight: 600;
+  padding: 18px;
+  border-bottom: 1px solid #D3D3D3;
+}
+
+.restock-card{
+  background-color: #000;
+  color: #ffffff;
+  border: 1.5px solid #ffffff;
+  border-radius: 16px;
+  padding: 22px 18px;
+  margin-bottom: 22px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.restock-card p{
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #ffffff
+}
+
+.big-icon{
+  font-size: 40px;
+  margin-bottom: 10px;
+  line-height: 1;
+}
+
+.red-dot{
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: #d26365;
+}
+
+.order-btn{
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  background-color: #9cd8d2;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.order-btn:hover{
+  background: #15803d;
+}
+
+.order-btn.ordered{
+  background-color: #9cd8d2;
+  cursor: default;
+  color: #000000;
+}
+
+.tip-box{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 12px;
+  padding: 13px 16px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.tip-box:hover{
+ transform: translateY(-2px);
+}
+
+.tip-icon{
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.green-tip{
+  background-color: #9cd8d2;
+}
+
+.blue-tip{
+  background-color: #95b1ee;
+}
+
+.bottom-bar{
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  max-width: 440px;
+  left: 50%;
+  display: flex;
+  justify-content: space-around;
+  background-color: #ffffff;
+  border-top: 1px solid #e5e7eb;
+  transform: translateX(-50%);
+}
+
+.bottom-bar a{
+  text-decoration: none;
+  color: #4b5563;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 16px 4px;
+}
+
+.bottom-bar:hover{
+  color: grey;
+}
+
+.bottom-bar a.active-tab{
+  color: #d26365;
+  font-weight: 600;
+}
+  
