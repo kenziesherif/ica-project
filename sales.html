@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makhzoni - Sales & Daily Summary</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+    <!--Build by Hania Nashaat-->
+    <div class="container">
+        <div class="top-bar">
+            <a href="index.html" class="back-btn">←</a>
+            <h1>Sales & Daily Summary</h1>
+            <button class="small-btn" id="resetBtn">Reset</button>
+    </div>
+    <div class="restock-card">
+        <div class="big-icon">💰</div>
+        <p>Today's sales</p>
+        <p class="total" id="totalSales"> 0 EGP</p>
+    </div>
+    <h2>Sales today</h2>
+    <div id="salesList"></div>
+
+    <h2 style="margin-top:20px;"> Record a purchase from a supplier</h2>
+    <div class="entry-form">
+        <input type="text" id="supplier" placeholder="Supplier name">
+        <input type="number" id="amount" placeholder="Amount(EGP)">
+        <button class="small-btn" id="addBtn">Add</button>
+    </div>
+   <p id="message"></p>
+   <div id="purchasesList"></div>
+   <p><strong id="totalPurchases">Purchases total: 0 EGP </strong></p>
+
+   <div class="tip-box blue-tip" style="margin-top:20px">
+   <span class="tip-icon">🌧️</span>
+   <span id="rainTip">Loading weather...</span>
+ </div>
+
+</div>
+
+<div class="bottom-bar">
+    <a href="index.html">Home</a>
+    <a href="sales.html" class="active-tab">Sales</a>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
