@@ -599,7 +599,7 @@ body.inv-page{
 .inv-page .product-card{
     display: grid;
     grid-template-columns: 1fr auto;
-    grid-template-areas: "icon badge";
+    grid-template-areas: "info badge";
     align-items: center;
     gap: 12px;
     width: 100%;
