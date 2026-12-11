@@ -35,7 +35,7 @@ data.suppliers
 .forEach(s => {
 const color = s.status === "overdue" ? "red" : s.status === "paid" ? "green" : "grey";
 sl.innerHTML += `<div class="card ${color} list-item">
-<b>${s.name}</b><span>${s.status === "paid" ? "Paid" : s.due}</span></div>`;
+<b>${s.name}</b><span>${s.status === "paid" ? "Paid" : (s.due || s.owed + " owed")}</span></div>`;
 });
   document.getElementById("owedToMe").textContent =
     data.customers.reduce((t, c) => t + c.owed, 0).toLocaleString();
@@ -60,5 +60,21 @@ if(document.getElementById("customerList")) {
     document.getElementById("search").addEventListener("input", render);
     document.getElementById("tabCustomers").onclick = () => setTab("c");
     document.getElementById("tabSuppliers").onclick = () => setTab("s");
+    const modal = document.getElementById("supplierModal");
+    const nameInput = document.getElementById("supName");
+    const amountInput = document.getElementById("supAmount");
+    document.getElementById("addSupplierBtn").onclick = () => {nameInput.value = ""; amountInput.value = ""; modal.hidden = false; nameInput.focus(); };
+    document.getElementById("supCancel").onclick = () => {modal.hidden = true; };
+    document.getElementById("supAdd").onclick = () => {
+        const name =nameInput.value.trim();
+        const amount = Number(amountInput.value);
+        if(!name || amount <=0) return;
+        const data = loadData();
+        data.suppliers.push({name: name, due: "", owed:amount, status:"upcoming"});
+        saveData(data);
+        modal.hidden = true;
+        render();
+
+    };
     render();
 }
