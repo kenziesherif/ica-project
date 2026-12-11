@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name = "viewport" content ="width=device-width, initial-scale=1">
+        <title>Record repayment</title>
+        <link rel ="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="app">
+            <div class="topbar"><a href="debts.html" class="back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Record repayment</h1></div>
+            <label><b>Customers</b></label>
+            <select id="personSelect"></select>
+            <label><b>Amount paid</b></label>
+            <input type="number" id="amount" placeholder="300">
+            <button class="btn" id="confirm">Confirm</button>
+            <p id="msg" style="color:#D26365;margin-top:10px"></p>
+
+        </div>
+        <nav class="bottom-nav">
+        <a href="home.html">Home</a> 
+        <a href="voice.html">Voice</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="sales.html">Sales</a>
+        <a href="debts.html" class="active">Debts</a>
+        <a href="insights.html">Insights</a>
+        </nav>
+        <script src="debts.js"></script>
+        <script>
+            const data = loadData();
+            const sel = document.getElementById("personSelect");
+            const amountInput = document.getElementById("amount");
+            const btn = document.getElementById("confirm");
+            const msg = document.getElementById("msg");
+            data.customers.forEach(c => sel.innerHTML += `<option>${c.name}</option>`);
+            function check() {
+                const c = data.customers.find(x => x.name === sel.value);
+                const amt = Number(amountInput.value);
+
+                if (amountInput.value === "" || amt<= 0){
+                    btn.disabled = true;
+                    msg.style.color = "#0C0C0C";
+                    msg.textContent= `${c.name} owes ${c.owed}`;
+                    return;
+                }
+                if (amt>c.owed){
+                    btn.disabled= true;
+                    msg.style.color= "#D26365";
+                    msg.textContent= `Too much. ${c.name} only owes ${c.owed}`;
+                    return;
+                
+                }
+                btn.disabled= false;
+                msg.style.color="#0C0C0C";
+                msg.textContent= `${c.name} owes ${c.owed}`;
+
+            }
+            amountInput.addEventListener("input", check);
+            sel.addEventListener("change", check);
+            check();
+
+            document.getElementById("confirm").onclick = () => {
+                const amt = Number(document.getElementById("amount").value);
+                if(!amt || amt <= 0){
+                    msg.style.color = "#D26365";
+                    msg.textContent = "Enter a valid amount";
+                    return;
+                }
+            const c = data.customers.find(x => x.name === sel.value);
+           if( amt> c.owed) return;
+           c.owed = c.owed - amt;
+           saveData(data);
+           btn.disabled=true; 
+            msg.style.color = "#0C0C0C";
+            msg.textContent = `Recorded ${amt} from ${c.name}. Remaining: ${c.owed}` ;
+
+            };
+        </script>
+    </body>
+</html>
