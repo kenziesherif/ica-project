@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> MA5ZONI | Inventory Management</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/inventory.js" defer></script>
+</head> 
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="top">
+            <a class="brand" href="#inventory">
+                مخزوني
+                <span>MA5ZONI</span>
+            </a>
+            <p class="sidebar-label">MAIN MENU</p>
+            <nav class="sidebar-nav">
+                <a class="active" href="#inventory">
+                    Inventory
+                </a>
+                
+                <a href="#products">
+                    Products
+                </a>
+
+                <a href="#add=products">
+                    Add products
+                </a>
+
+                <a href="product-details">
+                    Product Details
+                </a>
+            </nav>
+
+        </aside>
+        <div class="app-main">
+            <header class="topar">
+                <div>
+                    <p>MA5ZONI / Inventory</p>
+                    <h2>Inventory Managment</h2>
+                </div>
+                <div class="topbar-user">
+                    <span class="user-avatar">M</span>
+                    <span>Shop Owner</span>
+                </div>
+            </header>
+            <main class="container" id="inventory">
+                <section class="page-heading">
+                    <div>
+                        <p class="eyebrows">
+                            INVENTORY DASHBOARD
+                        </p>
+                        <h1>My Inventory</h1>
+                        <p class="subtitle">
+                            Manage your products and keep track of your stock.
+                        </p>
+                    </div>
+
+                    <buttton 
+                    class="primary-button" 
+                    id="open-add-form"
+                    type="button">
+                    +Add New Product
+                </buttton>
+
+                </section>
+                <section class="summary-grid" aria-label="Inventory summary">
+                    <article class="summary-card blue card">
+                        <p>Total Products</p>
+                        <h2 id="total-products">3</h2>
+                        <span>Products in inventory</span>
+
+                    </article>
+                    <article class="summary-card green-card">
+                        <p>Low Stock</p>
+                        <h2 id="low-stock">0</h2>
+                        <span>Products need restocking</span>
+                    </article>
+                    <article class="summary-card red-card">
+                        <p>Out of Stock</p>
+                        <h2 id="out-of-stock">1</h2>
+                        <span>Products unavailable</span>
+                    </article>
+                </section>
+
+                <section class="products-section" id="products">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Products</h2>
+                            <p class="subtitle">View and manage your available products.</p>
+                        </div>
+                    </div>
+
+                   <div class="toolbar">
+                <input
+                type="search"
+                id="search-input"
+                placeholder="Search products..."
+                aria-label="Search products"
+                >
+                <select id="status-filter" aria-label="Filter products">
+                    <option value="all">All Products</option>
+                    <option value="available">Available</option>
+                    <option value="low">Low Stock</option>
+                    <option value="out">Out of Stock</option>
+                </select>
+                </div>
+                <div class="product-grid" id="product-list"></div>
+            <p class="empty-message" id="empty-message" hidden>
+                No products found. Try another search or add a new product.
+            </p>
+        </section>
+        <section class="add-section" id="add-product">
+            <h2>Add New Product</h2>
+            <p class="subtitle">Enter the product information below.</p>
+            <form id="product-form">
+                <div class="form-grid">
+                    <label>
+                        Product Name 
+                        <input id="product-name" type="text"
+                        placeholder="e.g Rice" required>
+                    </label>
+                    <label>
+                        Category
+                        <input id="product-category" type="text"
+                        placeholder="e.g Grains" required>
+                    </label>
+                    <label>
+                        Quantity
+                        <input id="product-quantity" type="number"
+                        min="0" step="1" placeholder="e.g 20" required>
+                    </label>
+                    <label>
+                        Minimum Stock Level
+                        <input id="product-minimum" type="number"
+                        min="1" step="1" value="5" required>
+                    </label>
+                </div>
+                <button class="primary-button" type="submit">
+                    Add Product
+                </button>
+                <p id="form-message" role="status"></p>
+            </form>
+        </section>
+        <section class="details-section" id="product-details">
+            <h2>Product Details</h2>
+            <p class="subtitle">Select a products View Details button to see its information here.</p>
+            <div id="details-content" class="details-box">
+                No Product selected.
+            </div>
+        </section>
+    </main>
+    <footer class="app-footer">
+        <p> 2026 MA5ZONI. Inventory Management System.</p>
+    </footer>
+     </div>
+ </div>
+
+</body>   
+</html>
