@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makhzoni - Sales & Daily Summary</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="sales.css">
+    </head>
+<body>
+    <!--Built by Hania Nashaat-->
+    <div class="container">
+        <div class="top-bar">
+            <a href="index.html" class="back-btn">←</a>
+            <h1>Sales & Daily Summary</h1>
+            <span class="menu-icon">☰</span>
+        </div>
+    
+    
+        <div class="date-banner" id="dateBanner"></div>
+        
+    
+<div class="total-card">
+        <p>Total sales today</p>
+        <p class="total" id="totalSales"> 0 </p>
+    </div>
+
+
+    <h2>SALES </h2>
+    <div id="salesList"></div>
+
+    <h2>PURCHASES</h2>
+    <div class="purchase-form">
+        <input type="text" id="itemName" placeholder="Items ( e.g. Sugar, Rice)">
+        <input type="number" id="qty" placeholder="Quantity">
+        <input type="number" id="cost" placeholder="Total cost">
+        <button id="saveBtn">Save Purchase</button>
+        <p id="message"></p>
+    </div>
+
+    <h2>PURCHASE HISTORY</h2>
+   <div id="historyList"></div>
+<div class="weather-tip">
+    <span>🌧️</span>
+    <span id="rainTip">Loading weather...</span>
+</div>
+
+
+    <div class="bottom-bar">
+        <a href="index.html">Home</a>
+        <a href="voice.html">Voice</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="sales.html" class="active-tab">Sales</a>
+        <a href="debts.html">Debts</a>
+        <a href="insights.html">Insights</a>
+    </div>
+
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
