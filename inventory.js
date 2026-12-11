@@ -40,7 +40,7 @@ function render(){
 
 search.addEventListener("input" , render);
 document.querySelectorAll(".chip").forEach(b => {
-    b.onclicl = () => {
+    b.onclick = () => {
         filter = b.dataset.filter;
         document.querySelectorAll(".chip").forEach(c =>
             c.classList.toggle("active", c === b ));
@@ -72,10 +72,10 @@ document.querySelectorAll(".open-add").forEach(b =>
         if(!name || document.getElementById("product-quantity").value === "" ||
         !Number.isInteger(quantity) || quantity < 0 ||
         !Number.isInteger(minimum) || minimum < 1){
-            document.getElementById("form=message").textContent = " Enter valid details.";
+            document.getElementById("form-message").textContent = " Enter valid details.";
             return;
         }
-        products,push({
+        products.push({
             name,
             category: document.getElementById("product-category").value,
             quantity,
@@ -90,19 +90,16 @@ document.querySelectorAll(".open-add").forEach(b =>
         if(!card) return;
 
         let p = products.find(p => p.name === card.dataset.name);
-        document.getElementById("details-title").textContext = p.name;
+        document.getElementById("details-title").textContent = p.name;
 
         document.getElementById("details-content").innerHTML =
         `<dt>Category</dt><dd>${p.category}</dd>
         <dt>Quantity</dt><dd>${p.quantity} units </dd>
-        <dr>Status</dt><dd>${status(p)}</dd>
+        <dt>Status</dt><dd>${status(p)}</dd>
         <dt>Minimum stock</dt><dd>${p.minimum} units </dd> `;
 
-        document.getElementById("details-dialog").show.Modal();
+        document.getElementById("details-dialog").showModal();
     };
     document.getElementById("close-details").onclick = () =>
         document.getElementById("details-dialog").close();
     render();
-
-
-
