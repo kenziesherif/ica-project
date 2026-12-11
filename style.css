@@ -158,232 +158,89 @@ button.btn {
 .btn-add{ background: var(--blue);}
 
 /* Feature 2 Inventory management Remas ashraf 19004597*/
-.inv-page{
-    --blue: #95B1EE;
-    --green: #9CD8D2;
-    --black: #0C0C0C;
-    --white: #FFFFFF;
-    --red: #D26365;
-    --grey: #E4E4E4;
-    --radius: 20px;
-}
-.inv-page * { box-sizing: border-box; margin: 0; padding: 0; }
-body.inv-page{
-    font-family: "Inter" , "Segoe UI" , Arial, sans-serif;
-    color: var(--black);
-    background: var(--black);
+body.inv-page {
+    background: #f4f3ee;
+    color: #0C0C0C;
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 16px;
+    display: block;
+    padding: 0;
 }
-.inv-page button, .inv-page input {font: inherit; color: inherit;}
-.inv-page button { cursor: pointer; }
-.inv-page :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 
-.inv-page .phone{
+.inv-page .page {
+    max-width: 420px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: #FFFFFF;
+    padding: 16px 16px 85px;
     position: relative;
-    width:100%;
-    max-width:390px;
-    height: min(844px, calc(100vh - 32px));
-    background: var(--white);
-    border-radius: 36px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
 }
 
-.inv-page .topbar{
+.inv-page .bar {
+    display: flex;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #0C0C0C;
+    margin-bottom: 16px;
+}
+
+.inv-page .bar h2{
+    font-size: 18px;
     display: flex;
     align-items: center;
     gap: 12px;
-    margin: 0;
-    padding: 36px 18px 12px;
-    border-bottom: 1px solid var(--black);
 }
-.inv-page .topbar h1{ flex:1; font-size: 1.2rem; font-weight: 700; margin: 0; }
-.inv-page .back-link {font-size: 2rem; line-height: 1; text-decoration: none; color: var(--black); }
-.inv-page .menu-button{
-    background: none; border: 0; width: 28px;
-    display: flex; flex-direction: column; gap: 5px;
-}
-.inv-page .menu-button span{ height: 2px; background: var(--black); display: block; }
 
-.inv-page .screen{
-    flex: 1;
-    overflow-y: auto;
-    padding: 16px 14px 20px;
+.inv-page .bar a {
+    color: #0C0C0C;
+    text-decoration: none;
+    font-size: 28px;
+}
+
+.inv-page .content {
     display: flex;
     flex-direction: column;
     gap: 14px;
+    padding-bottom: 20px;
+
 }
 
-.inv-page .summary-card {
-    background: var(--blue);
-    border-radius: 20px;
-    padding: 16px 18px;
-    min-height: 90px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-.inv-page .summary-label {font-size: 0.8rem; font-weight: 600;}
-.inv-page .summary-card h2 { font-size: 1.6rem; margin-top: 6px; }
-.inv-page .summary-meta { font-size: 0.85rem; margin-top: 4px; }
-
-/* Search*/
-.inv-page .search-box{ position: relative; }
-.inv-page .search-box input{
+.inv-page .bottom {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
     width: 100%;
-    height: 52px;
-    padding: 0 48px 0 16px;
-    border: 1.5px solid var(--black);
-    border-radius: 12px;
-    background: var(--white);
-}
-.inv-page .search-box svg{
-    position: absolute; right: 16px; top: 50%;
-    width: 22px; height: 22px; transform: translateY(-50%);
-    fill: none; stroke: var(--black); stroke-width: 3; stroke-linecap: round;
-}
-
-.inv-page .filters{ display: flex; flex-wrap: wrap; gap: 8px; }
-.inv-page .chip{
-    padding: 9px 14px;
-    background: var(--white);
-    border: 1.5px solid var(--black);
-    border-radius: 12px;
-    font-size: 0.85rem;
-
-}
-.inv-page .chip:hover { background: var(--grey); }
-.inv-page .chip.active { background: var(--grey); font-weight: 700; }
-.inv-page .clear-link{
-    align-self: flex-end;
-    background: none; border:0;
-    font-size: 0.85rem; font-weight: 600;
-    margin-top: -6px;
-}
-.inv-page .product-list { display: flex; flex-direction: column; gap: 14px; }
-.inv-page .product-card{
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-areas: "info badge";
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-    text-align: left;
-    background: var(--green);
-    border: 1px solid #b9b9b9;
-    border-radius: 20px;
-    padding: 16px;
-    min-height: 90px;
-}
-.inv-page .product-card:hover{ transform: translateY(-2px); }
-
-.inv-page .product-info { grid-area: info; }
-.inv-page .product-info h3 { font-size: 1.05rem; margin: 0; }
-.inv-page .product-info p { font-size: 0.9rem; font-weight: 600; margin-top: 4px; }
-.inv-page .badge{
-    grid-area: badge;
-    align-self: center;
-    padding: 8px 14px;
-    border-radius: 8px;
-    background: var(--grey);
-    font-size: 0.85rem;
-    font-weight: 600;
-}
-.inv-page .badge.out { background: var(--red); 
-    color: var(--black);
- }
-
-/* no result card*/
-
-.inv-page .state-card{
-    border-radius: var(--radius);
-    padding: 16px;
-    text-align: center;
-}
-.inv-page .state-card.blue { background: var(--blue); }
-.inv-page .state-card.green { background: var(--green); }
-.inv-page .state-card[hidden] { display: none; }
-.inv-page .state-label { font-size: 0.75rem; font-weight: 600; text-align: left; }
-.inv-page .state-card h2{ font-size: 1.15rem; margin: 10px 0; }
-.inv-page .state-link { background: none; border: 0; font-weight: 600; margin-bottom: 8px; }
-
-/*buttons*/
-.inv-page .black-button{
-    background: var(--black);
-    color: var(--white);
-    border: 0;
-    border-radius: 12px;
-    padding: 14px 22px;
-    font-weight: 600;
-    transition: opacity 0.15s;
-}
-.inv-page .black-button:hover { opacity: 0.85; }
-.inv-page .black-button.wide { width: 100%; }
-.inv-page .ghost-button{
-    background: var(--white);
-    border: 1.5px solid var(--black);
-    border-radius: 12px;
-    padding: 14px 22px;
-    font-weight: 600;
-}
-.inv-page .ghost-button:hover { background: var(--grey); }
-
-.inv-page .bottom-nav {
-    position: static;
-    transform: none;
-    left: auto;
-    bottom: auto;
-    width: auto;
-    max-width: none;
+    max-width: 420px;
+    background: #FFFFFF;
+    border-top: 1px solid #0C0C0C;
     display: flex;
-    justify-content: space-between;
-    padding: 14px 10px 18px;
-    border-top: 1px solid var(--black);
-    background: var(--white);
+    justify-content: space-around;
+    padding: 14px 0;
+    z-index:10;
+
 }
-.inv-page .bottom-nav a {
+
+.inv-page .bottom a{
     text-decoration: none;
-    color: var(--black);
-    font-size: 0.8rem;
-    font-weight: 700;
-    padding: 4px 3px;
+    color: #0C0C0C;
+    font-weight: 600;
+    font-size: 13px;
 }
-.inv-page .bottom-nav a:hover { color: var(--blue); }
-.inv-page .bottom-nav a.active { color: var(--red); }
 
-.inv-page .sheet {
-    margin: auto;
-    width: calc(100% - 28px);
-    max-width: 340px;
-    border: 0;
-    border-radius: var(--radius);
-    padding: 20px;
-    background: var(--white);
+.inv-page .bottom a.active {
+    color:#D26365;
 }
-.inv-page .sheet::backdrop { background: rgba(12, 12, 12, 0.6); }
-.inv-page .sheet h2 { font-size: 1.2rem; margin-bottom: 14px; }
-.inv-page .sheet label { display: block; font-size: 0.85rem; font-weight:600; margin-bottom: 12px; }
-.inv-page .sheet input{
-    display: block; width: 100%; margin-top: 6px;
-    padding: 12px; border: 1.5px solid var(--black); border-radius: 12px;
-}
-.inv-page .form-message { min-height: 1.2rem; font-size: 0.85rem; font-weight: 600; color: var(--black); margin-bottom: 8px; }
-.inv-page .form-message.error { color: var(--red); }
-.inv-page .sheet-actions { display: flex; gap: 10px; justify-content: flex-end; }
-.inv-page .details-list { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; margin-bottom: 18px; }
-.inv-page .details-list dt { font-weight: 700; }
 
-/* on a real phone remove frame*/
+.inv-page .bottom a:hover {
+    color: #D26365;
+}
+
 @media (max-width: 480px) {
-    body.inv-page { padding: 0; background: var(--white); }
-    .inv-page .phone { height: 100vh; max-width: none; border: 0; border-radius: 0; }
-    .inv-page .topbar {padding-top: 20px; }
+    .inv-page .page {
+        padding: 12px 12px 85px;
+    }
 }
+<<<<<<< HEAD
 @media (prefers-reduced-motion: reduce){
     .inv-page * { transition: none !important;}
 }  
@@ -596,3 +453,5 @@ h2 {
 .blue-tip:hover {
   border-color: #93c5fd;
 }
+=======
+>>>>>>> 52b7b2df932b566ee17ad1b7ffbf9ef3d92d43e7
