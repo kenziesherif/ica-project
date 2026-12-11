@@ -189,6 +189,13 @@ button.btn {
   padding-bottom: 84px;
 }
 
+.back{
+  text-decoration: none;
+  color:#000000;
+  font-size: 24px;
+  display: inline-block;
+}
+
 h1{
   font-size: 20px;
   font-weight: 600;
