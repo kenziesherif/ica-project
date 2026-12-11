@@ -1,0 +1,194 @@
+/* Built by Hania Nashaat */
+.container {
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 16px;
+    padding-bottom: 90px;
+}
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #0c0c0c;
+    margin-bottom: 16px;
+}
+
+.top-bar h1 {
+    font-size: 15px;
+}
+
+.back-btn{
+    text-decoration: none;
+    color: #0c0c0c;
+    font-size: 26px;
+    padding: 0 8px;
+}
+
+.menu-icon{
+    font-size: 22px;
+    padding: 0 8px;
+}
+
+.date-banner{
+    background-color: #d26365;
+    font-weight: bold;
+    font-size: 14px;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 14px;
+}
+
+.total-card{
+    background-color: #95b1ee;
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.total-card p{
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.total-card p.total{
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.container h2{
+    font-size: 12px;
+    margin: 14px 0 8px;
+}
+
+.row-card{
+    display: flex;
+    justify-content: space-between;
+    border-radius: 20px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.row-card.blue{
+    background-color: #95b1ee;
+}
+
+.row-card.teal{
+    background-color: #9cd8d2;
+}
+
+.card-right{
+    text-align: right;
+}
+
+.purchase-form{
+    background:#9cd8d2;
+    border-radius: 20px;
+    padding: 14px;
+}
+
+.purchase-form input{
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.purchase-form button, .black-btn{
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 20px;
+    background-color: #0c0c0c;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    text-align:center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.purchase-form button:hover, .black-btn:hover{
+    background-color: #333;
+}
+
+.black-btn{
+    margin-top: 16px;
+}
+
+
+.weather-tip{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #95b1ee;
+    border-radius: 20px;
+    padding: 14px;
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.bottom-bar{
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 450px;
+    background-color: #ffffff;
+    border-top: 1px solid #0c0c0c;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 4px;
+}
+
+.bottom-bar a{
+    text-decoration: none;
+    color: #0c0c0c;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+.bottom-bar a.active-tab, .bottom-bar a:hover {
+    color: #d26365;
+} 
+.row-card{
+    display: flex;
+    justify-content: space-between;
+    border-radius: 20px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+.row-card.blue{
+    background-color: #95b1ee;
+}
+.row-card.teal{
+    background-color: #9cd8d2;
+}
+.card-right{
+    text-align: right;
+}
+.weather-tip{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #95b1ee;
+    border-radius: 20px;
+    padding: 14px;
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: bold;
+}
+.container{
+    background-color: #ffffff;
+    max-width: 420px;
+    min-height: 100vh;
+}
