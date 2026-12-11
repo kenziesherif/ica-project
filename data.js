@@ -40,7 +40,7 @@ function showHistory(listId, newName){
     for(const p of loadHistory()){
         let title=p.name;
         if(p.name===newName){
-            title= title + "(new)";
+            title= title + " (new)";
         }
         list.appendChild(makeCard("teal", title, "Qty: " + p.qty, p.price, p.date));
     }

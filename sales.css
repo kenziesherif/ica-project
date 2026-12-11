@@ -118,7 +118,7 @@
 }
 
 .black-btn{
-    margin: 16px;
+    margin-top: 16px;
 }
 
 
@@ -186,4 +186,9 @@
     margin-top: 16px;
     font-size: 14px;
     font-weight: bold;
+}
+.container{
+    background-color: #ffffff;
+    max-width: 420px;
+    min-height: 100vh;
 }
