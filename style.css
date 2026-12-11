@@ -497,7 +497,7 @@ header {
     --white: #FFFFFF;
     --red: #D26365;
     --grey: #E4E4E4;
-    --radius: #20px;
+    --radius: 20px;
 }
 .inv-page * { box-sizing: border-box; margin0; padding:0; }
 body.inv-page{
