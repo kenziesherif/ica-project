@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name= "viewport" content= "width=device-width, initial-scale=1.0">
+<title> Ma5zoni - Voice Assistant</title>
+<link rel= "stylesheet" href= "lugy.css">
+</head>
+<body>
+    <div class="page">
+        
+            <div class="bar">
+                <h2><a href="home.html">&#8249;</a>Voice Assistant and Transaction Entry</h2>
+                </div>
+
+         <div class="content">
+            <h1>Voice Assistant</h1>
+            <p class="sub">Say these sentences the same way everytime</p>
+
+            <div class="example">
+                <span> Add 20 Tomatoes</span>
+                <button class="playBtn" data-text="Add 20 Tomatoes">PLAY</button>
+            </div>   
+             <div class="example">
+                <span> Sell 3 Potatoes </span>
+                <button class="playBtn" data-text="Sell 3 Potatoes">PLAY</button>
+           </div>   
+           <div class="center">
+                <button class="btn btn-green" id="practice">PRACTICE SAYING IT</button>
+           </div>   
+
+           <div id="feedback" class="black-bar hidden"></div>
+
+           <div class="center">
+            <button class="wave big" id="mic" title="Tap to speak">
+            <span style="height:25%"></span><span style="height:45%"></span><span style="height:65%"></span><span style="height:45%"></span><span style="height:25%"></span>
+            </button>
+           </div>
+
+           <div id="said" class="black-bar hidden">You said: <b id="saidText"></b></div>
+
+           <div class="type-box">
+            <input type="text" id="typed" placeholder="Or type what you would like to say, e.g. Sell 3 potatoes">
+           </div>
+
+           <div id="confirm" class="confirm hidden">
+               <h3 id="question"></h3>
+           <div class="confirm-actions">
+                  <button id="okBtn" class="btn btn-green">Okay</button>
+                  <button id="cancelBtn" class="btn btn-red">Cancel</button>
+                </div>
+         </div>
+
+         <div id="done" class="done hidden"></div>
+        </div>
+      
+        <nav class="bottom">
+            <a href="home.html">Home</a>
+            <a href="voice.html" class="active">Voice</a>
+            <a href="inventory.html">Inventory</a>
+            <a href="sales.html">Sales</a>
+            <a href="debts.html">Debts</a>
+            <a href="insights.html">Insights</a>
+        </nav>
+        
+        </div>
+
+<script src="voice.js"></script>
+</body>
+</html>
