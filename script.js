@@ -1,64 +1,42 @@
-// Build by Hania Nashaat
+// Built by Hania Nashaat
 const sales=[
-    {name: "Tomatoes (5 kg)", price:150},
-    {name: "Potatoes (10 kg)", price:200},
-    {name: "Onions (3 kg)", price:60}
-];
-const purchases=[];
+    {name: "Rice 1kg", qty:2, price: 60, time:"10:30 AM"},
+    {name: "Sugar 1kg", qty:3, price: 90, time:"11:15 AM"},
+    {name: "Tea box", qty:1, price: 45, time:"12:40 PM"},
+    ] ;
 
-function addRow(listId, name, price){
-    const row=document.createElement("div");
-    row.className="list-item";
-
-    const left=document.createElement("span");
-    left.textContent=name;
-    
-    const right=document.createElement("span");
-    right.textContent=price + " EGP";
-
-    row.append(left,right);
-    document.getElementById(listId).appendChild(row);
+let total=0;
+for(const sale of sales){
+    total += sale.price;
+    document.getElementById("salesList").appendChild(
+        makeCard("blue", sale.name, "Qty: " + sale.qty, sale.price, sale.time)
+    );
 }
- function sumOf(items){
-    let total=0;
-    for (const item of items){
-        total += item.price;
-    }
-    return total;
- }
- function updateTotal(){
-    document.getElementById("totalSales").textContent=sumOf(sales) + " EGP";
-    document.getElementById("totalPurchases").textContent="Purchases total: " + sumOf(purchases) + " EGP";
- }
+document.getElementById("totalSales").textContent=total;
 
- for (const sale of sales){
-    addRow("salesList", sale.name, sale.price);
- }
- updateTotal();
+ document.getElementById("dateBanner").textContent=
+"Today, " + new Date().toLocaleDateString("en-GB", {day:"numeric", month:"short", year:"numeric"});
 
- document.getElementById("addBtn").addEventListener("click", function(){
-    const supplier= document.getElementById("supplier").value.trim();
-    const amount= Number (document.getElementById("amount").value);
-    const message= document.getElementById("message");
+showHistory("historyList");
 
-    if (supplier ===""|| amount <=0) {
-        message.textContent="Please enter a supplier name and an amount."; 
-        return;
-    }
+document.getElementById("saveBtn").addEventListener("click" , function(){
+    const name= document.getElementById("itemName").value.trim();
+    const qty= Number(document.getElementById("qty").value);
+    const cost= Number(document.getElementById("cost").value);
+
+if (name ===""|| qty <=0 || cost<=0) {
+    document.getElementById("message").textContent = "Please fill in the item, quantity and cost.";
+    return;
+}
+    const date= new Date ().toLocaleDateString("en-GB", {day:"numeric", month:"short"});
+    const item= {name: name, qty: qty, price: cost, date: date};
     
-    message.textContent="";
-    purchases.push({name: supplier, price: amount});
-    addRow("purchasesList", supplier, amount);
-    updateTotal();
+     const history= loadHistory();
+     history.unshift(item);
+     localStorage.setItem("history", JSON.stringify(history));
+     localStorage.setItem("lastPurchase", JSON.stringify(item));
 
-    document.getElementById("supplier").value="";
-    document.getElementById("amount").value="";
-});
-
-document.getElementById("resetBtn").addEventListener("click", function(){
-    purchases.length=0;
-    document.getElementById("purchasesList").innerHTML="";
-    updateTotal();
+     window.location.href= "saved.html";
 });
 
 async function getWeather(){
@@ -70,7 +48,7 @@ async function getWeather(){
         const code= data.current.weather_code;
 
         if(code>= 51){
-            rainTip.textContent=`It's raining! cover the stock! (Currently ${temp}°C)`;
+            rainTip.textContent=`It's raining, cover the stock! (Currently ${temp}°C)`;
         } else {
             rainTip.textContent=`Good weather for restocking. (Currently ${temp}°C)`;
         }
