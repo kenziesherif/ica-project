@@ -53,7 +53,7 @@ input:focus { outline: 2px solid var(--blue); }
 .bar a { color: var(--black); text-decoration: none; font-size: 1.5rem; margin-right: 10px; }
 
 .hello { background: var(--blue); padding: 40px 24px 60px; }
-.hello h1 { font-size: 2.8rem; font-weight: 900; }
+.hello h1 { font-size: 1.8rem; font-weight: 900; }
 .card { border-radius: 20px; padding: 16px; }
 .talk { background: var(--green); display: flex; align-items: center; gap: 20px; padding: 30px 20px; color: #1D1B3A; text-decoration: none; margin-bottom: 20px; }
 .talk:hover { opacity: 0.85; }
