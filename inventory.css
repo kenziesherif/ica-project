@@ -22,7 +22,7 @@ body.inv-page {
 .inv-page button { font-family: inherit; color: inherit; }
 .inv-page [hidden] { display: none !important; }
 
-/* ---------- page shell ---------- */
+
 .inv-page .page {
     max-width: 420px;
     min-height: 100vh;
@@ -32,7 +32,7 @@ body.inv-page {
     position: relative;
 }
 
-/* ---------- top bar ---------- */
+
 .inv-page .bar {
     display: flex;
     align-items: center;
@@ -65,7 +65,7 @@ body.inv-page {
     fill: none; stroke: #0C0C0C; stroke-width: 2; stroke-linecap: round;
 }
 
-/* ---------- layout ---------- */
+
 .inv-page .content {
     display: flex;
     flex-direction: column;
@@ -73,7 +73,7 @@ body.inv-page {
     padding-bottom: 20px;
 }
 
-/* ---------- summary card ---------- */
+
 .inv-page .summary-card {
     display: grid;
     grid-template-columns: 1fr auto;
@@ -102,7 +102,7 @@ body.inv-page {
     font-weight: 700;
 }
 
-/* ---------- search ---------- */
+
 .inv-page .search-box { position: relative; }
 .inv-page .search-box input {
     display: block;
@@ -132,7 +132,7 @@ body.inv-page {
     pointer-events: none;
 }
 
-/* ---------- filter chips ---------- */
+
 .inv-page .filters {
     display: flex;
     flex-wrap: wrap;
@@ -161,7 +161,7 @@ body.inv-page {
     cursor: pointer;
 }
 
-/* ---------- product cards ---------- */
+
 .inv-page .product-list {
     display: flex;
     flex-direction: column;
@@ -234,7 +234,7 @@ body.inv-page {
 .inv-page .badge.low { background: #E8E8E8; color: #0C0C0C; }
 .inv-page .badge.out { background: #D26365; color: #0C0C0C; }
 
-/* ---------- state cards ---------- */
+
 .inv-page .state-card {
     padding: 14px 16px 18px;
     border-radius: 20px;
@@ -258,7 +258,7 @@ body.inv-page {
     cursor: pointer;
 }
 
-/* ---------- buttons ---------- */
+
 .inv-page .black-button {
     display: inline-block;
     background: #0C0C0C;
@@ -286,7 +286,7 @@ body.inv-page {
     cursor: pointer;
 }
 
-/* ---------- dialogs ---------- */
+
 .inv-page .sheet {
     width: 90%;
     max-width: 380px;
@@ -329,7 +329,7 @@ body.inv-page {
 .inv-page .details-list dt { font-weight: 700; margin-top: 10px; font-size: 13px; }
 .inv-page .details-list dd { font-size: 14px; }
 
-/* ---------- bottom nav ---------- */
+
 .inv-page .bottom {
     position: fixed;
     bottom: 0;
