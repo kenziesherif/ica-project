@@ -1,194 +1,294 @@
-/* Feature 2 Inventory management Remas ashraf 19004597*/
+
+/* Feature 2 Inventory management - Remas Ashraf 19004597
+   Every rule is scoped under .inv-page so nothing here can leak into
+   (or be overridden by) the shared style sheet used by the other pages. */
+
 body.inv-page {
+    font-family: "Inter", Arial, Helvetica, sans-serif;
     background: #f4f3ee;
     color: #0C0C0C;
     min-height: 100vh;
     display: block;
     padding: 0;
+    margin: 0;
 }
 
+.inv-page,
+.inv-page *,
+.inv-page *::before,
+.inv-page *::after {
+    box-sizing: border-box;
+}
+
+:where(.inv-page .page *:not(dialog)) { margin: 0; padding: 0; }
+.inv-page button { font-family: inherit; color: inherit; }
+.inv-page [hidden] { display: none !important; }
+
+/* ---------- page shell ---------- */
 .inv-page .page {
     max-width: 420px;
     min-height: 100vh;
     margin: 0 auto;
     background: #FFFFFF;
-    padding: 16px 16px 85px;
+    padding: 16px 16px 90px;
     position: relative;
 }
 
+/* ---------- top bar ---------- */
 .inv-page .bar {
     display: flex;
     align-items: center;
+    gap: 12px;
     padding-bottom: 12px;
     border-bottom: 1px solid #0C0C0C;
     margin-bottom: 16px;
 }
-
-.inv-page .bar h2{
-    font-size: 18px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.inv-page .bar a {
+.inv-page .bar h2 { font-size: 18px; font-weight: 700; }
+.inv-page .bar .back {
     color: #0C0C0C;
     text-decoration: none;
-    font-size: 28px;
+    font-size: 30px;
+    line-height: 1;
+    margin-top: -4px;
+}
+.inv-page .menu-btn {
+    margin-left: auto;
+    width: 28px;
+    height: 28px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.inv-page .menu-btn svg {
+    width: 22px; height: 22px;
+    fill: none; stroke: #0C0C0C; stroke-width: 2; stroke-linecap: round;
 }
 
+/* ---------- layout ---------- */
 .inv-page .content {
     display: flex;
     flex-direction: column;
     gap: 14px;
     padding-bottom: 20px;
-
 }
 
-.inv-page .summary-label {
-    font-size: 15px;
-}
-
-.inv-page .summary-meta {
-    font-size: 14px;
-
-}
-
-.inv-page .search-box input {
-    width: 100%;
-    border: 1px solid #E8E8E8;
+/* ---------- summary card ---------- */
+.inv-page .summary-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "label meta"
+        "count count";
+    row-gap: 8px;
+    padding: 14px 16px 18px;
     border-radius: 20px;
-    padding: 12px 40px 12px 14px;
+    background: #95B1EE;
+}
+.inv-page .summary-label {
+    grid-area: label;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.inv-page .summary-meta {
+    grid-area: meta;
+    font-size: 12px;
+    font-weight: 500;
+}
+.inv-page .summary-card h2 {
+    grid-area: count;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* ---------- search ---------- */
+.inv-page .search-box { position: relative; }
+.inv-page .search-box input {
+    display: block;
+    width: 100%;
+    height: 52px;
+    background: #FFFFFF;
+    border: 1.5px solid #0C0C0C;
+    border-radius: 12px;
+    padding: 12px 44px 12px 14px;
     margin: 0;
     font-size: 14px;
+    font-family: inherit;
+    color: #0C0C0C;
 }
-
-.inv-page .search-box svg { 
-    position: absolute; 
-    right: 14px;
-    top: 12px;
-    width: 20px;
-    height: 20px;
-    fill: none; 
+.inv-page .search-box input::placeholder { color: #6b6b6b; }
+.inv-page .search-box svg {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px;
+    height: 22px;
+    fill: none;
     stroke: #0C0C0C;
-     stroke-width: 2; 
+    stroke-width: 3;
+    stroke-linecap: round;
+    pointer-events: none;
 }
 
+/* ---------- filter chips ---------- */
 .inv-page .filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 10px;
 }
-
 .inv-page .chip {
-    border: none;
-    border-radius: 8px;
-    padding: 9px 14px;
-    background: #E8E8E8;
-    color: #0C0C0C;
-    cursor: pointer;
-}
-
-.inv-page .chip.active {
-    background: #95B1EE;
-    font-weight: bold;
-}
-
-.inv-page .clear-link {
-    width: 100%;
     background: #FFFFFF;
-    border: 1px solid #E8E8E8;
-    border-radius: 8px;
+    border: 1.5px solid #0C0C0C;
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-size: 13px;
     cursor: pointer;
 }
-.inv-page .product-list {
-     display: flex; 
-     flex-direction: column;
-      gap: 12px;
-      width: 100%;
-     }
+.inv-page .chip.active {
+    background: #E8E8E8;
+    font-weight: 600;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .25);
+}
+.inv-page .clear-link {
+    align-self: flex-end;
+    margin-top: -4px;
+    margin-right: 6px;
+    background: none;
+    border: none;
+    font-size: 13px;
+    cursor: pointer;
+}
 
-.inv-page .product-card{
+/* ---------- product cards ---------- */
+.inv-page .product-list {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
+    gap: 14px;
     width: 100%;
-    min-height: 75px;
-    padding: 14px;
+}
+.inv-page .product-card {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    min-height: 96px;
+    padding: 14px 12px;
     border: none;
     border-radius: 20px;
     background: #9CD8D2;
     color: #0C0C0C;
     text-align: left;
     cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
 }
-
-.inv-page .product-info h3 {
-    margin: 0 0 6px;
+.inv-page .product-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .15);
+}
+.inv-page .product-icon {
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    background: #FFFFFF;
+    border: 1.5px solid #0C0C0C;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.inv-page .product-icon svg {
+    width: 38px;
+    height: 38px;
+    fill: none;
+    stroke: #0C0C0C;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.inv-page .product-icon svg .fill { fill: #95B1EE; }
+.inv-page .product-info { flex: 1; min-width: 0; }
+.inv-page .product-info .name {
+    display: block;
     font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
 }
-
-.inv-page .product-info p {
-    font-size: 14px;
+.inv-page .product-info .units {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
 }
-.inv-page .badge{
-    padding: 6px 10px;
+.inv-page .badge {
+    align-self: flex-end;
+    padding: 8px 14px;
     border-radius: 8px;
     font-size: 12px;
-    font-weight: Bold;
+    font-weight: 500;
+    background: #E8E8E8;
+    color: #0C0C0C;
+    white-space: nowrap;
 }
+.inv-page .badge.available,
+.inv-page .badge.low { background: #E8E8E8; color: #0C0C0C; }
+.inv-page .badge.out { background: #D26365; color: #0C0C0C; }
 
-.inv-page .badge.available {
-    background: #9CD8D2;
-}
-
-.inv-page .badge.low {
-    background: #D26365;
-    color: #FFFFFF;
-
-}
-.inv-page .badge.out {
-    background: #0C0C0C;
-    color: #FFFFFF;
-}
+/* ---------- state cards ---------- */
 .inv-page .state-card {
-    padding: 16px;
+    padding: 14px 16px 18px;
     border-radius: 20px;
+    text-align: center;
 }
-
-.inv-page .state-card.blue {
-    background: #95B1EE;
-}
-.inv-page .state-card.green {
-    background: #9CD8D2;
-}
-
+.inv-page .state-card.blue { background: #95B1EE; min-height: 130px; }
+.inv-page .state-card.green { background: #9CD8D2; }
 .inv-page .state-label {
-    font-size: 13px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-align: left;
     margin-bottom: 8px;
 }
-
+.inv-page .state-card h2 { font-size: 17px; font-weight: 700; margin-bottom: 12px; }
 .inv-page .state-link {
+    background: none;
     border: none;
-    background: transparent;
-    text-decoration: underline;
-    cursor: pointer;
-    margin-top: 10px;
-}
-
-.inv-page black-button {
-    background:#0C0C0C;
-    color:#FFFFFF;
-    border: none;
-    border-radius: 8px;
-    padding: 10px 16px;
-    min-height: 38px;
+    font-size: 13px;
+    font-weight: 500;
     cursor: pointer;
 }
-.inv-page wide{
-    width: 100%;
+
+/* ---------- buttons ---------- */
+.inv-page .black-button {
+    display: inline-block;
+    background: #0C0C0C;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    min-height: 42px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.inv-page .black-button.wide { display: block; width: 100%; }
+.inv-page .state-card .black-button { min-width: 210px; }
+.inv-page .black-button:hover { filter: brightness(1.4); }
+
+.inv-page .ghost-button {
+    background: #E8E8E8;
+    color: #0C0C0C;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
 }
 
+/* ---------- dialogs ---------- */
 .inv-page .sheet {
     width: 90%;
     max-width: 380px;
@@ -198,12 +298,10 @@ body.inv-page {
     border-radius: 20px;
     background: #FFFFFF;
     color: #0C0C0C;
-
 }
-.inv-page .sheet::backdrop {
-background: rgba(0,0,0,0,4);
-}
-.inv-page .sheet label{
+.inv-page .sheet::backdrop { background: rgba(0, 0, 0, .4); }
+.inv-page .sheet h2 { font-size: 18px; margin-bottom: 6px; }
+.inv-page .sheet label {
     display: block;
     margin-top: 12px;
     font-size: 14px;
@@ -213,40 +311,27 @@ background: rgba(0,0,0,0,4);
     width: 100%;
     padding: 10px 14px;
     margin: 6px 0 14px;
-    border: 1px solid #E8E8E8;
-    border-radius: 8px;
+    border: 1px solid #0C0C0C;
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: inherit;
 }
-
-.inv-page .sheet.actions {
+.inv-page .sheet-actions {
     display: flex;
     gap: 10px;
     margin-top: 16px;
-
 }
-
-.inv-page .sheet.actions button{
-    flex: 1;
-}
-.inv-page .ghost-button {
-    background: #E8E8E8;
-    color: #0C0C0C;
-    border: none;
-    border-radius: 8px;
-    padding: 10px;
-    cursor: pointer;
-}
-.inv-page .details-list {
-    margin-top: 14px;
-}
-.inv-page .details-list dt{
-    font-weight: bold;
-    margin-top: 10px;
-}
+.inv-page .sheet-actions button { flex: 1; }
 .inv-page .form-message {
     color: #D26365;
     font-size: 13px;
+    min-height: 16px;
 }
+.inv-page .details-list { margin-top: 14px; }
+.inv-page .details-list dt { font-weight: 700; margin-top: 10px; font-size: 13px; }
+.inv-page .details-list dd { font-size: 14px; }
 
+/* ---------- bottom nav ---------- */
 .inv-page .bottom {
     position: fixed;
     bottom: 0;
@@ -258,28 +343,18 @@ background: rgba(0,0,0,0,4);
     border-top: 1px solid #0C0C0C;
     display: flex;
     justify-content: space-around;
-    padding: 14px 0;
-    z-index:10;
-
+    padding: 14px 0 22px;
+    z-index: 10;
 }
-
-.inv-page .bottom a{
+.inv-page .bottom a {
     text-decoration: none;
     color: #0C0C0C;
-    font-weight: 600;
+    font-weight: 700;
     font-size: 13px;
 }
-
-.inv-page .bottom a.active {
-    color:#D26365;
-}
-
-.inv-page .bottom a:hover {
-    color: #D26365;
-}
+.inv-page .bottom a:hover,
+.inv-page .bottom a.active { color: #D26365; }
 
 @media (max-width: 480px) {
-    .inv-page .page {
-        padding: 12px 12px 85px;
-    }
+    .inv-page .page { padding: 12px 12px 90px; }
 }
