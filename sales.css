@@ -208,3 +208,12 @@
     display: flex !important;
     justify-content: space-around !important;
 }
+.top-bar {
+    justify-content: flex-start !important;
+    gap: 14px !important;
+}
+
+.top-bar h1 {
+    margin: 0 !important;
+    text-align: left !important;
+}
