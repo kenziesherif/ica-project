@@ -1,7 +1,5 @@
 
-/* Feature 2 Inventory management - Remas Ashraf 19004597
-   Every rule is scoped under .inv-page so nothing here can leak into
-   (or be overridden by) the shared style sheet used by the other pages. */
+/* Feature 2 Inventory management - Remas Ashraf 19004597 */
 
 body.inv-page {
     font-family: "Inter", Arial, Helvetica, sans-serif;
