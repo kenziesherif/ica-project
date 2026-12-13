@@ -1,44 +1,45 @@
 
-<!--Feature 2 inevntory managment - Remas Ashraf 19004597-->
+<!--Feature 2 inventory management - Remas Ashraf 19004597-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> MA5ZONI | Inventory Management</title>
-    <link rel="stylesheet" href="style.css">
+    <title>MA5ZONI | Inventory Management</title>
+    <link rel="stylesheet" href="inventory.css">
     <script src="inventory.js" defer></script>
-</head> 
+</head>
 
 <body class="inv-page">
-    <div class="phone">
-        <header class="topbar">
-            <a class="back-link" href="index.html" aria-label="Back to home">&#8249;</a>
-            <h1>Inventory Management</h1>
-            <button class="menu-button" type="button" aria-label="Menu">
-                <span></span><span></span><span></span>
+    <div class="page">
+        <header class="bar">
+            <a class="back" href="home.html" aria-label="Back to home">&#8249;</a>
+            <h2>Inventory Management</h2>
+            <button type="button" class="menu-btn" aria-label="Menu">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
             </button>
         </header>
 
-        <main class="screen" id="inventory">
+        <main class="content" id="inventory">
             <section class="summary-card" aria-label="Inventory summary">
                 <p class="summary-label">Products</p>
-                <h2 id="total-products">3 items</h2>
                 <p class="summary-meta" id="summary-meta">Low 1 &bull; Out 1</p>
+                <h2 id="total-products">3 items</h2>
             </section>
 
             <div class="search-box">
                 <input type="search" id="search-input" placeholder="Search product name..." aria-label="Search products">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 1516 6"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
             </div>
 
             <div class="filters" role="group" aria-label="Filter products">
                 <button type="button" class="chip active" data-filter="all">All</button>
                 <button type="button" class="chip" data-filter="available">Available</button>
-                <button type="button" class="chip" data-filter="low">Low Stock</button>
+                <button type="button" class="chip" data-filter="low">Low stock</button>
                 <button type="button" class="chip" data-filter="out">Out</button>
             </div>
             <button type="button" class="clear-link" id="clear-filters">Clear</button>
+
             <section class="product-list" id="product-list" aria-live="polite"></section>
 
             <section class="state-card blue" id="no-results" hidden>
@@ -46,18 +47,20 @@
                 <h2>No products found</h2>
                 <button type="button" class="state-link" id="clear-from-empty">Clear search &amp; filters</button>
             </section>
+
             <section class="state-card green" id="empty-inventory" hidden>
                 <p class="state-label">Empty inventory state</p>
                 <h2>Inventory is empty</h2>
                 <button type="button" class="black-button open-add">+ Add new product</button>
             </section>
+
             <button type="button" class="black-button wide open-add" id="add-bottom">+ Add new product</button>
         </main>
 
-        <nav class="bottom-nav" aria-label="Main navigation">
-            <a href="index.html">Home</a>
+        <nav class="bottom">
+            <a href="home.html">Home</a>
             <a href="voice.html">Voice</a>
-            <a href="inventory.html" class="active" aria-current="page">Inventory</a>
+            <a href="inventory.html" class="active">Inventory</a>
             <a href="sales.html">Sales</a>
             <a href="debts.html">Debts</a>
             <a href="insights.html">Insights</a>
@@ -85,7 +88,7 @@
                 </div>
             </form>
         </dialog>
-        
+
         <dialog id="details-dialog" class="sheet">
             <h2 id="details-title">Product</h2>
             <dl class="details-list" id="details-content"></dl>
@@ -93,7 +96,6 @@
                 <button type="button" class="black-button" id="close-details">Close</button>
             </div>
         </dialog>
-
- </div>
-</body>   
+    </div>
+</body>
 </html>
