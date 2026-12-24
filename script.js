@@ -5,6 +5,11 @@ const sales=[
     {name: "Tea box", qty:1, price: 45, time:"12:40 PM"},
     ] ;
 
+// Add today's voice sales (saved by voice.js)
+const voiceSales = JSON.parse(localStorage.getItem("ma5zoni_sales") || "[]");
+const today = new Date().toDateString();
+sales.push(...voiceSales.filter(sale => sale.date === today));
+
 let total=0;
 for(const sale of sales){
     total += sale.price;

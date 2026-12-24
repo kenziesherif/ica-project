@@ -6,6 +6,24 @@ const DEFAULT_PRODUCTS = [
     { id: 3, name: "Tea box",   category: "Drinks", quantity: 0,  minimum: 5 }
 ];
 
+// Price of ONE unit of each product, used for the Sales page
+const PRICES = { "rice 1kg": 30, "sugar 1kg": 30, "tea box": 45, "tomatoes": 10 };
+const SALES_KEY = "ma5zoni_sales"; // script.js reads the same name
+
+// Saves one sale so the Sales page can show it
+function recordSale(name, qty) {
+    const sales = JSON.parse(localStorage.getItem(SALES_KEY) || "[]");
+    const now = new Date();
+    sales.push({
+        name: name,
+        qty: qty,
+        price: (PRICES[name.toLowerCase()] || 0) * qty, // total for this sale
+        time: now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" }),
+        date: now.toDateString()
+    });
+    localStorage.setItem(SALES_KEY, JSON.stringify(sales));
+}
+
 // Read the products that the Inventory page uses
 function loadProducts() {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -171,6 +189,7 @@ $("okBtn").addEventListener("click", function () {
         message = "Not enough " + product.name + " in stock. You only have " + product.quantity + ".";
     } else {
         product.quantity -= qty;
+        if (action === "sell") recordSale(product.name, qty); // not for "remove"
         const word = action === "sell" ? "sold" : "removed";
         message = "Done! " + qty + " " + product.name + " " + word + " (left: " + product.quantity + ")";
     }
