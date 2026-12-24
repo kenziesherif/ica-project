@@ -192,3 +192,28 @@
     max-width: 420px;
     min-height: 100vh;
 }
+.bottom-bar {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: 100% !important;
+    max-width: 420px !important;
+    margin: 0 !important;
+    padding: 12px 0 !important;
+    box-sizing: border-box !important;
+    border-top: 2px solid #000 !important;
+    background: #fff !important;
+    display: flex !important;
+    justify-content: space-around !important;
+}
+.top-bar {
+    justify-content: flex-start !important;
+    gap: 14px !important;
+}
+
+.top-bar h1 {
+    margin: 0 !important;
+    text-align: left !important;
+}
